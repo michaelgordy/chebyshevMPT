@@ -2,7 +2,7 @@
 # measure-preserving-transformation association with the
 # Chebyshev polynomials
 
-from math import pi, sin, cos, asin, acos, tan, floor
+from math import pi, sin, cos, asin, acos, tan, floor, inf
 
 def sgn(x):
     return (x > 0) - (x < 0)
@@ -76,7 +76,7 @@ class ChebyshevMPT:
         self.xi = 2 - (self.order % 2)
         self.norm = self.xi/sin(self.xi*pi/(2*self.order))
         self.c, self.s = chebyCoef(order)
-        self.extrema = [-cos(pi*k/order) for k in range(order+1)]
+        self.extrema = [cos(pi*k/order) for k in range(order+1)]
    
     def S(self, u):
         theta = acos(u)
@@ -101,6 +101,11 @@ class ChebyshevMPT:
         return self.circlemap(acos(u))+1-self.xi
 
     def Scmprime(self,u):
+        if 1.0-abs(u)<1e-12:
+            if self.order==2:
+                return 2.0*u
+            else:
+                return((u**(self.order-1))*inf)
         theta = acos(u)
         kappa = floor(theta*self.order/pi)
         return ((-1)**kappa)*self.norm*cos(self.rotation(kappa) - theta)/sin(theta)
