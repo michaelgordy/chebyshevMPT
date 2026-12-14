@@ -18,22 +18,26 @@ S_n(x) = c_k x + s_k \sqrt{1-x^2} - (1-(n \mod 2))
 
 where $k$ indexes subintervals $I_0, \ldots, I_{n-1}$ in $[-1,1]$ defined by
 \[
-x\in I_k \Leftrightarrow \frac{\pi k}{n} < \cos^{-1}(x) < \frac{\pi (k+1)}{n},
+x\in I_k \Leftrightarrow \frac{\pi k}{n} \leq \cos^{-1}(x) < \frac{\pi (k+1)}{n},
 \]
-or, equivalently, that $k=\lfloor \cos^{-1}(x) n/\pi\rfloor$.  Observe that the intervals are ordered so that $I_{k+1}$ is to the left of $I_k$.  Also observe that for convenience I drop the subscript $n$ from $I_k$ and from notation defined below.  In general, all the terms in the solution to $S_n$ will depend on $n$.
+or, equivalently, that $k=\lfloor \cos^{-1}(x) n/\pi\rfloor$. For completeness, we can include the value $x=1$ in $I_0$. 
+
+Observe that the intervals are ordered so that $I_{k+1}$ is to the left of $I_k$.  Also observe that for convenience we drop the subscript $n$ from $I_k$ and from notation defined below.  In general, all the terms in the solution to $S_n$ will depend on $n$.
+
+Let $\omega_k=\cos(\pi k/n)$ for $k=0,\ldots,n$.  Observe that these are the extremal points of the Chebyshev polynomial $T_n$ and that $I_k$ is the interval $[\omega_{k+1},\omega_k)$.  For convenience, define $\Omega_n=\{\omega_0,\ldots,\omega_n\}$.  It is straightforward to verify that $S_n(x)=T_n(x)$ and $|S_n(x)|=1$ for all $x\in\Omega_n$.
 
 For odd $n$, the constants $c_k, s_k$ are given by
 $$
 \begin{aligned}
 c_k &= (-1)^k \left(\cos(\pi k/n) + \sin(\pi k/n)/\tan(\pi/(2n))\right) \\
-s_k &= (-1)^k \left(\sin(\pi k/n) + \cos(\pi k/n)/\tan(\pi/(2n))\right),
+s_k &= (-1)^k \left(\sin(\pi k/n) - \cos(\pi k/n)/\tan(\pi/(2n))\right),
 \end{aligned}
 $$
 whereas for even $n$ the constants are
 $$
 \begin{aligned}
 c_k &= 2(-1)^k \left(\cos(\pi \tilde{k}/n) + \sin(\pi \tilde{k}/n)/\tan(2\pi/(2n))\right) \\
-s_k &= 2(-1)^k \left(\sin(\pi \tilde{k}/n) + \cos(\pi \tilde{k}/n)/\tan(2\pi/(2n))\right),
+s_k &= 2(-1)^k \left(\sin(\pi \tilde{k}/n) - \cos(\pi \tilde{k}/n)/\tan(2\pi/(2n))\right),
 \end{aligned}
 $$
 where $\tilde{k}= 2\lfloor k/2\rfloor$.
@@ -42,12 +46,12 @@ We can combine the odd and even cases. Letting $\xi=2-(n \mod 2)$ and $\ell_k = 
 $$
 \begin{aligned}
 c_k &= \xi(-1)^k \left(\cos(\pi \ell_k/n) + \sin(\pi \ell_k/n)/\tan(\xi\pi/(2n))\right) \\
-s_k &= \xi(-1)^k \left(\sin(\pi \ell_k/n) + \cos(\pi \ell_k/n)/\tan(\xi\pi/(2n))\right).
+s_k &= \xi(-1)^k \left(\sin(\pi \ell_k/n) - \cos(\pi \ell_k/n)/\tan(\xi\pi/(2n))\right).
 \end{aligned}
 $$
 Note that we will frequently make use of $\xi$ and $\ell_k$ in our conversation.
 
-$S_n$ can be represented even more compactly as a piecewise circle map for the regions $I_k$ defined earlier. Letting $\theta(x)=\cos^{-1}(x)$, we have for $x\in I_k$
+$S_n$ can be represented more elegantly as a piecewise circle map for the regions $I_k$ defined earlier. Letting $\theta(x)=\cos^{-1}(x)$, we have for $x\in I_k$
 
 [[S-circlemap]]
 
@@ -65,7 +69,6 @@ where the rotation $\psi_k$ is
 
 In equation [[S-circlemap]], $\frac{\xi}{\sin(\pi\xi/(2n))}$ acts as the norm of the circle map. It might be helpful to note that we can rewrite this norm as $\frac{\xi}{\sin(\psi_0)}$.
 
-Here are some important properties of $S_n$: First, $S_n$ preserves the Lebesque measure on $[-1,1]$. Second, $S_n$ is everywhere continuous and is piecewise monotonic and expanding. Third, $|S_n(x)|=1$ for each turning point $x$ of $T_n$ as well as at the boundary points $x\in{-1,1}$.
 
 For a function $f\in L^1([-1,1])$, we can represent the Frobenius-Perron operator ${\cal P}_n$ associated with $S_n$ as
 \[ {\cal P}_n f(x) = \sum_{z\in S_n^{-1}(x)}\frac{f(z)}{\vert S'_n(z)\vert}. \]
